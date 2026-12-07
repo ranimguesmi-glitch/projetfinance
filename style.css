@@ -1,5 +1,5 @@
 :root{--ink:#14213d;--paper:#eef2f6;--card:#fff;--line:#d5dde7;--accent:#0b6e8a;--muted:#5b677a;--ok:#1b7a4b;--bad:#b3261e}
-*{box-sizing:border-box}
+*{box-sizing:border-box} 
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--ink);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 56px;text-align: center;}
 h1{margin:0;font:600 1.6rem/1.2 Georgia,"Times New Roman",serif}
