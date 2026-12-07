@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Emprunt indivis – Annuités</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Emprunt indivis</h1>
+  <p>Annuités et tableau d’amortissement</p>
+  <p class="accroche"> simulez votre pret : choisissez la durée et le mode de remboursement , et voyez tout de suite ce que vous paierez chaque année</p>
+</header>
+
+<main>
+  <form id="f" class="card" novalidate>
+    <div class="field">
+      <label for="c0">Montant emprunté (DT)</label>
+      <input id="c0" type="number" inputmode="decimal" min="0" step="any" value="10000">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="t">Taux annuel (%)</label>
+        <input id="t" type="number" inputmode="decimal" min="0" step="any" value="10">
+      </div>
+      <div class="field">
+        <label for="n">Durée (années)</label>
+        <input id="n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3">
+      </div>
+    </div>
+    <div class="field">
+      <label id="lm">Mode de remboursement</label>
+      <div class="seg" role="radiogroup" aria-labelledby="lm">
+        <label><input type="radio" name="mode" value="constante" checked><span>Annuités constantes</span></label>
+        <label><input type="radio" name="mode" value="amort"><span>Amortissements constants</span></label>
+      </div>
+    </div>
+    <button type="submit">Calculer le tableau</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="card" id="res" hidden aria-live="polite">
+    <p class="muted" id="lib"></p>
+    <p class="big" id="ann"></p>
+    <p class="muted" id="note"></p>
+    <div class="stats">
+      <div><span class="muted">Total des intérêts</span><b id="ti"></b></div>
+      <div><span class="muted">Total remboursé</span><b id="tr"></b></div>
+    </div>
+  </section>
+
+  <section class="card" id="tab" hidden>
+    <h2>Tableau d’amortissement</h2>
+    <div class="wrap">
+      <table>
+        <thead><tr><th>Année</th><th>Capital début</th><th>Intérêt</th><th>Amortissement</th><th>Annuité</th><th>Capital fin</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <p class="check" id="chk"></p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
